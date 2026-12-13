@@ -56,15 +56,13 @@ const tags = ["all", ...new Set(posts.flatMap((post) => post.data.tags))];
         <h2 class="year-label">{group.year} /</h2>
         <div class="posts">
           {group.posts.map((post) => (
-            <div class="post-wrap" data-tags={post.data.tags.join(",")}>
-              <PostCard
-                title={post.data.title}
-                href={`/blog/${post.id}/`}
-                date={formatDate(post.data.pubDate)}
-                tags={post.data.tags}
-                description={post.data.description}
-              />
-            </div>
+            <PostCard
+              title={post.data.title}
+              href={`/blog/${post.id}/`}
+              date={formatDate(post.data.pubDate)}
+              tags={post.data.tags}
+              description={post.data.description}
+            />
           ))}
         </div>
       </div>
@@ -142,23 +140,23 @@ const tags = ["all", ...new Set(posts.flatMap((post) => post.data.tags))];
 
 <script>
   const chips = document.querySelectorAll<HTMLButtonElement>(".chip");
-  const postWraps = document.querySelectorAll<HTMLElement>(".post-wrap");
+  const postCards = document.querySelectorAll<HTMLElement>(".post[data-tags]");
   const yearGroups = document.querySelectorAll<HTMLElement>("[data-year-group]");
   const filterLabel = document.querySelector<HTMLElement>(".filter-label");
   const count = document.querySelector<HTMLElement>(".count");
 
   function applyFilter(tag: string) {
     let visible = 0;
-    postWraps.forEach((wrap) => {
-      const tags = wrap.dataset.tags?.split(",") ?? [];
+    postCards.forEach((card) => {
+      const tags = card.dataset.tags?.split(",") ?? [];
       const show = tag === "all" || tags.includes(tag);
-      wrap.style.display = show ? "" : "none";
+      card.style.display = show ? "" : "none";
       if (show) visible++;
     });
 
     yearGroups.forEach((group) => {
-      const hasVisible = [...group.querySelectorAll<HTMLElement>(".post-wrap")].some(
-        (wrap) => wrap.style.display !== "none",
+      const hasVisible = [...group.querySelectorAll<HTMLElement>(".post[data-tags]")].some(
+        (card) => card.style.display !== "none",
       );
       group.style.display = hasVisible ? "" : "none";
     });
