@@ -10,7 +10,7 @@ interface Props {
 const { title, href, date, tags, description } = Astro.props;
 ---
 
-<article class="post">
+<article class="post" data-tags={tags.join(",")}>
   <h3><a href={href}>{title}</a></h3>
   <div class="meta">
     <span class="date">{date}</span>
